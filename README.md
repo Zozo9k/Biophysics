@@ -173,8 +173,3 @@ H_red = ReducedHilbertSpace.generate_reduced_matrix(H, AC, M, S, V)
 - The conserved-AC reduction keeps only the states with exactly `AC` enzymes. For one voxel that leaves $(M+1)^2 \times \binom{AC+2}{2}$ states.
 - Building the projector loops over the full basis in Python, so the full space still has to fit in memory.
 
-## Known limitations
-- `Plot.plt(plot='all', ...)` calls `single_figure` without its `phase` argument and raises a `TypeError`. Use `'one'` or `'both'`.
-- The `RK=False` branch uses an older parametrisation of the drive (see the comment in `plot.py`). It differs from the RK45 branch.
-- `_cAMP_reaction_term_x` and `generate_cAMP_reaction_hamiltonian` are deprecated: they only work for $M = 1$. Use `generate_general_reaction_hamiltonian`.
-- Periodic boundary conditions for diffusion are not implemented (TODO in `diffusion_hamiltonian.py`).
