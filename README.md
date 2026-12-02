@@ -69,8 +69,8 @@ Each reaction is classified automatically:
 
 | Case | Type |
 |---|---|
-| empty `y` column | inflow ($\emptyset \to \dots$) |
-| empty `y_bar` column | outflow ($\dots \to \emptyset$) |
+| empty `y` column | inflow ($\emptyset \to$ system) |
+| empty `y_bar` column | outflow (system $\to \emptyset$) |
 | both columns non-empty | conversion |
 
 The rate list `k_l` has one entry per reaction.
