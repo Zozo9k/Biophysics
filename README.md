@@ -81,7 +81,7 @@ For simplification, we build some networks for our study of the cAMP. However, o
 
 | Generator | Chemicals | Reactions |
 |---|---|---|
-| `cAMP()` | Gi, Gs, AC, AC-Gi, AC-Gs | 8: $\emptyset\to$ Gi, $\emptyset\to$Gs, Gi+AC$\to$AC-Gi, Gs+AC$\to$AC-Gs, AC-Gi$\to$Gi+AC, AC-Gs$\to$Gs+AC, Gi$\to\emptyset$, Gs$\to\emptyset$ |
+| `cAMP()` | Gi, Gs, AC, AC-Gi, AC-Gs | 8: $\emptyset\to$ Gi, $\emptyset\to$ Gs, Gi+AC $\to$ AC-Gi, Gs+AC $\to$ AC-Gs, AC-Gi $\to$ Gi+AC, AC-Gs $\to$ Gs+AC, Gi $\to\emptyset$, Gs $\to\emptyset$ |
 | `closed_cAMP()` | same | binding and unbinding only, no inflow or outflow |
 | `cAMP_bath()` | same | 12 reactions, with AC-Gi and AC-Gs exchanged with a bath (AC not conserved) |
 | `Schloegel(S, R)` | A, B, X | Schlögl model: A+2X ⇌ 3X, B ⇌ X |
