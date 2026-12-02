@@ -3,10 +3,10 @@
 Exact simulation of stochastic chemical reaction networks (CRNs) written as quantum many-body problems.
 The main application is the **cAMP signalling model**: G-protein inflows (Gi, Gs) bind and unbind the enzyme adenylyl cyclase (AC).
 
-This code was written for my master's thesis. The chemical master equation is rewritten in second quantisation (Doi–Peliti) as an imaginary-time Schrödinger equation
+This code was written for my master's thesis. The chemical master equation is rewritten in the Doi-Peliti second quantisation as an imaginary-time Schrödinger equation
 
 $$
-\frac{d}{dt}\,|\psi(t)\rangle = -H\,|\psi(t)\rangle ,
+\frac{d}{dt}|\psi(t)\rangle = -H\,|\psi(t)\rangle ,
 $$
 
 Here $|\psi\rangle$ is the probability vector over occupation-number states, and $H$ is a non-Hermitian generator built from creation and annihilation operators.
