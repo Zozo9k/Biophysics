@@ -86,32 +86,35 @@ For simplification, we build some networks for our study of the cAMP. However, o
 | `cAMP_bath()` | same | 12 reactions, with AC-Gi and AC-Gs exchanged with a bath (AC not conserved) |
 | `Schloegel(S, R)` | A, B, X | Schlögl model: A+2X ⇌ 3X, B ⇌ X |
 
-### Diffusion (`src/diffusion_hamiltonian.py`)
+### Diffusion Hamiltonian
+- Under `src/diffusion_hamiltonian.py`
 - Particles hop between neighbouring voxels $x \to x+1$ on a 1D chain with open boundaries. Left and right rates come from `generate_D`.
 - The default sets $D_L = 0$ and $D_R = 1$, i.e. fully asymmetric hopping.
 - With `num_of_voxels = 1` (the default in `main.py`) the diffusion Hamiltonian is identically zero.
 
-### Reduced Hilbert space (`src/reduced_hilbert.py`)
+### Reduced Hilbert space
+- Under `src/reduced_hilbert.py`
 - `AC_number` builds $N_{AC} = \sum_x (n_{AC} + n_{AC\text{-}Gi} + n_{AC\text{-}Gs})(x)$.
-- `reduced_HS_proj` selects the basis states with $N_{AC} = $ `AC`.
+- `reduced_HS_proj` selects the basis states with $N_{AC} = AC$.
 - `reduced_HS_basis` permutes these states into the leading block and returns $H$ restricted to it.
 - `generate_reduced_psi` maps a full-space initial state into the reduced basis.
 - The reduction is only valid when AC is conserved, i.e. for `cAMP()` / `closed_cAMP()`, not `cAMP_bath()`.
 
-### Periodic driving and time evolution (`plot.py`)
+### Periodic driving and time evolution
+- Under `plot.py`
 - The inflow rates of Gi and Gs are modulated in the chosen voxels (`Floquet_voxels`):
-  - $k_1(t) = k_1\,(1 + A\cos\omega t)$
-  - $k_2(t) = k_2\,(1 + A\cos(\omega t + \phi))$
+  - $k_1(t) = k_1 (1 + A\cos\omega t)$
+  - $k_2(t) = k_2 (1 + A\cos(\omega t + \phi))$
 - `Plot.plt` integrates $\dot\psi = -H(t)\psi$ in one of two ways:
   - `RK=True`: `scipy.integrate.solve_ivp` (RK45), renormalising $\psi$ at each step;
   - `RK=False`: stepwise `expm(-Δt H)`, exact but much slower.
-- At each step it records $\langle n_i\rangle$ for every chemical. It then plots them (`'one'` = voxel `voxel_x`, `'both'` = all voxels plus voxel `voxel_x`) and returns the AC-Gi current $d\langle n_{AC\text{-}Gi}\rangle/dt$.
+- At each step it records $\langle n_i\rangle$ for every chemical. It then plots them (`'one'` = `voxel_x`, `'both'` = all voxels plus `voxel_x`) and returns the AC-Gi current $d\langle n_{AC\text{-}Gi}\rangle/dt$.
 
 ---
 
 ## Installation
 
-Python ≥ 3.11. With [uv](https://docs.astral.sh/uv/) (recommended, uses `uv.lock`):
+Python ≥ 3.11:
 
 ```bash
 git clone https://github.com/Zozo9k/Biophysics.git
@@ -133,15 +136,15 @@ Run from the repository root, so that `src` and the top-level modules are import
 ```bash
 uv run python main.py
 ```
+What it does:
 
-With the default parameters this takes about 10 s on a laptop. The script:
-1. builds the cAMP reaction Hamiltonian (7776 × 7776) and reduces it to the AC = 3 sector (360 × 360);
-2. diagonalises it exactly and prints the lowest eigenvalues. The steady state is the eigenvalue 0;
-3. prints the steady-state occupations, e.g. Gi ≈ Gs ≈ 0.50, AC ≈ 0.27, AC-Gi ≈ AC-Gs ≈ 1.36 (total AC = 3);
-4. evolves the steady state under periodic driving for 10 000 time steps;
-5. saves the plot to `poster_zero.svg`. `*.svg` files are git-ignored.
+1. Builds the cAMP reaction Hamiltonian (7776 × 7776) and reduces it to the system  AC = 3 molecules (360 × 360);
+2. Diagonalises it exactly and prints the lowest eigenvalues. The steady state is the eigenvalue 0;
+3. Prints the steady-state occupations, e.g. Gi ≈ Gs ≈ 0.50, AC ≈ 0.27, AC-Gi ≈ AC-Gs ≈ 1.36 (total AC = 3);
+4. Evolves the steady state under periodic driving for 10'000 time steps;
+5. Saves the plot to `poster_zero.svg`. `*.svg` files are git-ignored.
 
-### Parameters (top of `main.py`)
+### Parameters
 
 | Name | Default | Meaning |
 |---|---|---|
@@ -172,7 +175,5 @@ H_red = ReducedHilbertSpace.generate_reduced_matrix(H, AC, M, S, V)
 
 ## Scaling
 
-- The full space grows as $(M+1)^{S V}$, so exact methods quickly become infeasible as $M$ or $V$ grows.
-- The conserved-AC reduction keeps only the states with exactly `AC` enzymes. For one voxel that leaves $(M+1)^2 \times \binom{AC+2}{2}$ states.
-- Building the projector loops over the full basis in Python, so the full space still has to fit in memory.
-
+- The full space grows as $(M+1)^{S V}$, so exact methods quickly become infeasible as $M$ or $V$ grows if no reduction is used.
+- The conserved-AC reduction keeps only the states with a number of exactly `AC` enzymes. For one voxel that leaves $(M+1)^2 \times \binom{AC+2}{2}$ states.
