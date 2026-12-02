@@ -53,9 +53,9 @@ Biophysics/
 
 | Function | Action |
 |---|---|
-| `raise_op(M)` | $a^\dagger\,\lvert n\rangle = \lvert n+1\rangle$ (truncated at $M$) |
-| `lower_op(M)` | $a\,\lvert n\rangle = n\,\lvert n-1\rangle$ |
-| `ReactionHamiltonian.number_operator` | $a^\dagger a\,\lvert n\rangle = n\,\lvert n\rangle$ |
+| `raise_op(M)` | $a^\dagger\lvert n\rangle = \lvert n+1\rangle$ (truncated at $M$) |
+| `lower_op(M)` | $a\lvert n\rangle = n\lvert n-1\rangle$ |
+| `ReactionHamiltonian.number_operator` | $a^\dagger a\lvert n\rangle = n\lvert n\rangle$ |
 
 - Expectation values use the flat state $\langle P\rvert = (1,1,\dots,1)$: $\langle n_i \rangle = \langle P \rvert\, n_i\, \lvert \psi \rangle$.
 - `proj=True` enables projectors. They forbid transitions that would leave the truncated space (occupation above $M$), so total probability is conserved at finite $M$.
