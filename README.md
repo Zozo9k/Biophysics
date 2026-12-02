@@ -34,8 +34,8 @@ Biophysics/
 │   │                           #   inflow / outflow / reaction terms, number operators
 │   ├── diffusion_hamiltonian.py# DiffusionHamiltonian: hopping between neighbouring voxels (1D, open BCs)
 │   └── reduced_hilbert.py      # ReducedHilbertSpace: projection onto the conserved-AC subspace
-├── pyproject.toml              # Project metadata and dependencies (numpy, scipy, matplotlib)
-├── uv.lock                     # Locked dependency versions for uv
+├── pyproject.toml              
+├── uv.lock                     
 ├── .python-version             # Python 3.11
 └── .gitignore                  # .venv, caches, generated *.svg figures
 ```
