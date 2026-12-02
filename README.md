@@ -1,18 +1,19 @@
-# Chemical reaction networks: quantum many-body simulations
+# Chemical reaction networks as quantum many-body simulations ⚛️
 
-Exact simulation of stochastic chemical reaction networks (CRNs) written as quantum many-body problems.
-The main application is the **cAMP signalling model**: G-protein inflows (Gi, Gs) bind and unbind the enzyme adenylyl cyclase (AC).
+Exact simulation of stochastic chemical reaction networks (CRNs) written as quantum many-body systems.
 
-This code was written for my master's thesis. The chemical master equation is rewritten in the Doi-Peliti second quantisation as an imaginary-time Schrödinger equation
+This code was written as part of my master's thesis to simulate the dynamics of chemical reaction networks, in particular the one of the cAMP signalling pathway. The chemical master equation is rewritten in the Doi-Peliti second quantisation as an imaginary-time Schrödinger equation
 
 $$
-\frac{d}{dt}|\psi(t)\rangle = -H|\psi(t)\rangle ,
+\frac{d}{dt}|\psi(t)\rangle = -H|\psi(t)\rangle
 $$
 
 Here $|\psi\rangle$ is the probability vector over occupation-number states, and $H$ is a non-Hermitian generator built from creation and annihilation operators.
 
+**cAMP signalling model**: G-protein inflows (Gi, Gs) bind and unbind the enzyme adenylyl cyclase (AC), to either inhibit or stimulate the production of cAMP.
+
 - **Why Monte Carlo is not used:** $H$ is not Hermitian, so quantum Monte Carlo does not apply.
-- **What makes exact computation possible:** the total number of AC molecules (free AC, AC-Gi and AC-Gs) is conserved. The code projects $H$ onto the fixed-AC sector, which shrinks the Hilbert space enough for exact diagonalisation and time evolution. With the default settings it goes from 7776 to 360 states.
+- **What makes exact computation possible:** the total number of AC molecules (free AC, AC-Gi and AC-Gs) is conserved. $H$ is projected onto the fixed-AC sector using a variant of Noether's theorem, which shrinks the Hilbert space enough for exact diagonalisation and time evolution. With the default settings it goes from 7776 to 360 states.
 
 ---
 
