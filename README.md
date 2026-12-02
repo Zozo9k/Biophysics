@@ -2,7 +2,7 @@
 
 Exact simulation of stochastic chemical reaction networks (CRNs) written as quantum many-body systems.
 
-This code was written as part of my master's thesis to simulate the dynamics of chemical reaction networks, in particular the one of the cAMP signalling pathway. The chemical master equation is rewritten in the Doi-Peliti second quantisation as an imaginary-time Schrödinger equation
+This code was written as part of my master's thesis to simulate the dynamics of chemical reaction networks, in particular the one of the cAMP signalling pathway. The chemical master equation is rewritten in the Doi-Peliti formalism as an imaginary-time Schrödinger equation
 
 $$
 \frac{d}{dt}|\psi(t)\rangle = -H|\psi(t)\rangle
@@ -12,8 +12,8 @@ Here $|\psi\rangle$ is the probability vector over occupation-number states, and
 
 **cAMP signalling model**: G-protein inflows (Gi, Gs) bind and unbind the enzyme adenylyl cyclase (AC), to either inhibit or stimulate the production of cAMP.
 
-- **Why Monte Carlo is not used:** $H$ is not Hermitian, so quantum Monte Carlo does not apply.
-- **What makes exact computation possible:** the total number of AC molecules (free AC, AC-Gi and AC-Gs) is conserved. $H$ is projected onto the fixed-AC sector using a variant of Noether's theorem, which shrinks the Hilbert space enough for exact diagonalisation and time evolution. With the default settings it goes from 7776 to 360 states.
+- **Why Monte Carlo is not used:** $H$ is not Hermitian, so all quantum Monte Carlo methods do not apply.
+- **What makes exact computation possible:** the total number of AC molecules (free AC, AC-Gi and AC-Gs) is conserved. $H$ is projected onto the fixed-AC system using a variant of Noether's theorem, which shrinks the Hilbert space enough for exact diagonalisation and time evolution. With the default settings it goes from 7776 to 360 states.
 
 ---
 
@@ -47,14 +47,14 @@ Biophysics/
 ### Hilbert space
 - Each chemical $i$ in each voxel $x$ is a truncated bosonic mode with occupations $n = 0, \dots, M$.
 - The full space is the tensor product over chemicals and voxels: dimension $(M+1)^{S\cdot V}$ for $S$ chemicals and $V$ voxels.
-- Operators are assembled with `sparse_kron` (`src/utils.py`). The ordering is voxel-major: all chemicals of voxel 0, then all of voxel 1, and so on.
+- Operators are assembled with the Kronecker product `sparse_kron`. The ordering is voxel-major: all chemicals of voxel 0, then all of voxel 1, and so on.
 
 ### Operators (`src/utils.py`)
 
 | Function | Action |
 |---|---|
 | `raise_op(M)` | $a^\dagger\,\lvert n\rangle = \lvert n+1\rangle$ (truncated at $M$) |
-| `lower_op(M)` | $a\,\lvert n\rangle = n\,\lvert n-1\rangle$ (Doi annihilation) |
+| `lower_op(M)` | $a\,\lvert n\rangle = n\,\lvert n-1\rangle$ |
 | `ReactionHamiltonian.number_operator` | $a^\dagger a\,\lvert n\rangle = n\,\lvert n\rangle$ |
 
 - Expectation values use the flat state $\langle P\rvert = (1,1,\dots,1)$: $\langle n_i \rangle = \langle P \rvert\, n_i\, \lvert \psi \rangle$.
@@ -77,9 +77,11 @@ The rate list `k_l` has one entry per reaction.
 
 ### Available networks
 
+For simplification, we build some networks for our study of the cAMP. However, one can build the chemical reaction network of their choice by constructing their own matrices `y[i, A]` and `y_bar[i, A]`.
+
 | Generator | Chemicals | Reactions |
 |---|---|---|
-| `cAMP()` | Gi, Gs, AC, AC-Gi, AC-Gs | 8: $\emptyset\to$Gi, $\emptyset\to$Gs, Gi+AC$\to$AC-Gi, Gs+AC$\to$AC-Gs, AC-Gi$\to$Gi+AC, AC-Gs$\to$Gs+AC, Gi$\to\emptyset$, Gs$\to\emptyset$ |
+| `cAMP()` | Gi, Gs, AC, AC-Gi, AC-Gs | 8: $\emptyset\to$ Gi, $\emptyset\to$Gs, Gi+AC$\to$AC-Gi, Gs+AC$\to$AC-Gs, AC-Gi$\to$Gi+AC, AC-Gs$\to$Gs+AC, Gi$\to\emptyset$, Gs$\to\emptyset$ |
 | `closed_cAMP()` | same | binding and unbinding only, no inflow or outflow |
 | `cAMP_bath()` | same | 12 reactions, with AC-Gi and AC-Gs exchanged with a bath (AC not conserved) |
 | `Schloegel(S, R)` | A, B, X | Schlögl model: A+2X ⇌ 3X, B ⇌ X |
